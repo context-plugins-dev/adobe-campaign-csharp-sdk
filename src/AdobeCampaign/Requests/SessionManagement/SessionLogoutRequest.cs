@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.SessionManagement;
 /// </summary>
 public sealed record SessionLogoutRequest
 {
-    public required SoapAction1AdobeCampaignClassicSessionManagementApi SoapAction { get; init; }
+    public required SoapActionSessionLogout SoapAction { get; init; }
 }

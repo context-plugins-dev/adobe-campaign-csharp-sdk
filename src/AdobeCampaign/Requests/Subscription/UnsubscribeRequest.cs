@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.Subscription;
 /// </summary>
 public sealed record UnsubscribeRequest
 {
-    public required SoapAction1AdobeCampaignClassicSubscriptionApi SoapAction { get; init; }
+    public required SoapActionUnsubscribe SoapAction { get; init; }
 }

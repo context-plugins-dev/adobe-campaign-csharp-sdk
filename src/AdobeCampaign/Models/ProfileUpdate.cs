@@ -36,7 +36,7 @@ public record ProfileUpdate
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("gender")]
-    public Gender1? Gender { get; init; }
+    public GenderVariantEawgeq? Gender { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("preferredLanguage")]

@@ -35,6 +35,6 @@ Accessor: `client.Delivery` · Source: `src/AdobeCampaign/Api/Delivery.cs` · 2 
 | Type | Source |
 | --- | --- |
 | `SubmitDeliveryRequest` | `src/AdobeCampaign/Requests/Delivery/SubmitDeliveryRequest.cs` |
-| `SoapAction1AdobeCampaignClassicDeliveryApi` | `src/AdobeCampaign/Models/Enums/SoapAction1AdobeCampaignClassicDeliveryApi.cs` |
+| `SoapActionSubmitDelivery` | `src/AdobeCampaign/Models/Enums/SoapActionSubmitDelivery.cs` |
 | `SubmitDeliveryError` | `src/AdobeCampaign/Errors/SubmitDeliveryError.cs` |
 

@@ -35,6 +35,6 @@ Accessor: `client.Subscription` · Source: `src/AdobeCampaign/Api/Subscription.c
 | Type | Source |
 | --- | --- |
 | `UnsubscribeRequest` | `src/AdobeCampaign/Requests/Subscription/UnsubscribeRequest.cs` |
-| `SoapAction1AdobeCampaignClassicSubscriptionApi` | `src/AdobeCampaign/Models/Enums/SoapAction1AdobeCampaignClassicSubscriptionApi.cs` |
+| `SoapActionUnsubscribe` | `src/AdobeCampaign/Models/Enums/SoapActionUnsubscribe.cs` |
 | `UnsubscribeError` | `src/AdobeCampaign/Errors/UnsubscribeError.cs` |
 

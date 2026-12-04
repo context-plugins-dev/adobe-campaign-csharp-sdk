@@ -4,15 +4,14 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<SoapAction1AdobeCampaignClassicDeliveryApi>))]
-public sealed record SoapAction1AdobeCampaignClassicDeliveryApi : OpenStringEnum<SoapAction1AdobeCampaignClassicDeliveryApi>
+[JsonConverter(typeof(StringEnumConverter<SoapActionSubmitDelivery>))]
+public sealed class SoapActionSubmitDelivery : OpenStringEnum<SoapActionSubmitDelivery>
 {
-    private SoapAction1AdobeCampaignClassicDeliveryApi(string value) : base(value)
+    private SoapActionSubmitDelivery(string value) : base(value)
     {
     }
 
-    public static readonly SoapAction1AdobeCampaignClassicDeliveryApi NmsDeliverySubmitDelivery = new(
-        "nms:delivery#SubmitDelivery");
+    public static readonly SoapActionSubmitDelivery NmsDeliverySubmitDelivery = new("nms:delivery#SubmitDelivery");
 
     public TResult Match<TResult>(Func<TResult> onNmsDeliverySubmitDelivery, Func<string, TResult> otherwise) =>
         this switch

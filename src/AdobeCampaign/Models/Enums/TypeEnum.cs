@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Whether to access or delete the data subject data.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
-public sealed record TypeEnum : OpenStringEnum<TypeEnum>
+public sealed class TypeEnum : OpenStringEnum<TypeEnum>
 {
     private TypeEnum(string value) : base(value)
     {

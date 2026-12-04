@@ -19,7 +19,7 @@ Accessor: `client.Workflow` · Source: `src/AdobeCampaign/Api/Workflow.cs` · 3 
 | Type | Source |
 | --- | --- |
 | `WorkflowPostEventOperationRequest` | `src/AdobeCampaign/Requests/Workflow/WorkflowPostEventOperationRequest.cs` |
-| `SoapAction2` | `src/AdobeCampaign/Models/Enums/SoapAction2.cs` |
+| `SoapActionWorkflowPostEvent` | `src/AdobeCampaign/Models/Enums/SoapActionWorkflowPostEvent.cs` |
 | `WorkflowPostEventError` | `src/AdobeCampaign/Errors/WorkflowPostEventError.cs` |
 
 ### WorkflowStart
@@ -51,6 +51,6 @@ Accessor: `client.Workflow` · Source: `src/AdobeCampaign/Api/Workflow.cs` · 3 
 | Type | Source |
 | --- | --- |
 | `WorkflowStopRequest` | `src/AdobeCampaign/Requests/Workflow/WorkflowStopRequest.cs` |
-| `SoapAction1AdobeCampaignClassicWorkflowApi` | `src/AdobeCampaign/Models/Enums/SoapAction1AdobeCampaignClassicWorkflowApi.cs` |
+| `SoapActionWorkflowStop` | `src/AdobeCampaign/Models/Enums/SoapActionWorkflowStop.cs` |
 | `WorkflowStopError` | `src/AdobeCampaign/Errors/WorkflowStopError.cs` |
 

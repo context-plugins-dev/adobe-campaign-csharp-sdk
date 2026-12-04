@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Current processing status of the event.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status>))]
-public sealed record Status : OpenStringEnum<Status>
+public sealed class Status : OpenStringEnum<Status>
 {
     private Status(string value) : base(value)
     {

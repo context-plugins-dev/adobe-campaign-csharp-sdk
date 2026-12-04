@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AdobeCampaign.Core.Extensions;
 using AdobeCampaign.Core.Models;
 using AdobeCampaign.Models.Enums;
 
@@ -39,22 +43,68 @@ public record QueryDef
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("select")]
-    public object? Select { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Select
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// WHERE conditions using condition elements with expr attributes.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("where")]
-    public object? Where { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Where
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// ORDER BY clause with sortNode elements.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("orderBy")]
-    public object? OrderBy { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? OrderBy
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(QueryDef? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Schema.ValueEquals(other.Schema)
+            && Operation.ValueEquals(other.Operation)
+            && LineCount.ValueEquals(other.LineCount)
+            && StartLine.ValueEquals(other.StartLine)
+            && Select.ValueEquals(other.Select)
+            && Where.ValueEquals(other.Where)
+            && OrderBy.ValueEquals(other.OrderBy)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Schema);
+        hash.AddValue(Operation);
+        hash.AddValue(LineCount);
+        hash.AddValue(StartLine);
+        hash.AddValue(Select);
+        hash.AddValue(Where);
+        hash.AddValue(OrderBy);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

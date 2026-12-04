@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// The write operation to perform. insert creates a new record, insertOrUpdate creates or updates, update modifies existing, delete removes.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Operation>))]
-public sealed record Operation : OpenStringEnum<Operation>
+public sealed class Operation : OpenStringEnum<Operation>
 {
     private Operation(string value) : base(value)
     {

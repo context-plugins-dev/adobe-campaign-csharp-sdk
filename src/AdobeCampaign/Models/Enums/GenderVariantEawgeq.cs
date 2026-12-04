@@ -4,18 +4,18 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<Gender1>))]
-public sealed record Gender1 : OpenStringEnum<Gender1>
+[JsonConverter(typeof(StringEnumConverter<GenderVariantEawgeq>))]
+public sealed class GenderVariantEawgeq : OpenStringEnum<GenderVariantEawgeq>
 {
-    private Gender1(string value) : base(value)
+    private GenderVariantEawgeq(string value) : base(value)
     {
     }
 
-    public static readonly Gender1 Male = new("male");
+    public static readonly GenderVariantEawgeq Male = new("male");
 
-    public static readonly Gender1 Female = new("female");
+    public static readonly GenderVariantEawgeq Female = new("female");
 
-    public static readonly Gender1 Unknown = new("unknown");
+    public static readonly GenderVariantEawgeq Unknown = new("unknown");
 
     public TResult Match<TResult>(Func<TResult> onMale,
         Func<TResult> onFemale,

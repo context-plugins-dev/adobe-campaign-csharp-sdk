@@ -34,6 +34,6 @@ Accessor: `client.SessionManagement` · Source: `src/AdobeCampaign/Api/SessionMa
 | Type | Source |
 | --- | --- |
 | `SessionLogoutRequest` | `src/AdobeCampaign/Requests/SessionManagement/SessionLogoutRequest.cs` |
-| `SoapAction1AdobeCampaignClassicSessionManagementApi` | `src/AdobeCampaign/Models/Enums/SoapAction1AdobeCampaignClassicSessionManagementApi.cs` |
+| `SoapActionSessionLogout` | `src/AdobeCampaign/Models/Enums/SoapActionSessionLogout.cs` |
 | `SessionLogoutError` | `src/AdobeCampaign/Errors/SessionLogoutError.cs` |
 

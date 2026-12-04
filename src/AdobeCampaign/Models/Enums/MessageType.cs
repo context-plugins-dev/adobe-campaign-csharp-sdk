@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Default channel for the service.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MessageType>))]
-public sealed record MessageType : OpenStringEnum<MessageType>
+public sealed class MessageType : OpenStringEnum<MessageType>
 {
     private MessageType(string value) : base(value)
     {

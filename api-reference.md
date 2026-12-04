@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [AdobeCampaignClient](src/AdobeCampaign/AdobeCampaignClient.cs)
 
 ## CustomResources
@@ -244,7 +246,7 @@ try
 {
     await client.DataManagement.SessionWriteCollection(new SessionWriteCollectionRequest
     {
-        SoapAction = SoapAction1.XtkSessionWriteCollection,
+        SoapAction = SoapActionSessionWriteCollection.XtkSessionWriteCollection,
     });
 }
 catch (ApiException<SessionWriteCollectionError> ex)
@@ -384,7 +386,7 @@ try
 {
     await client.Delivery.SubmitDelivery(new SubmitDeliveryRequest
     {
-        SoapAction = SoapAction1AdobeCampaignClassicDeliveryApi.NmsDeliverySubmitDelivery,
+        SoapAction = SoapActionSubmitDelivery.NmsDeliverySubmitDelivery,
     });
 }
 catch (ApiException<SubmitDeliveryError> ex)
@@ -1601,7 +1603,7 @@ try
 {
     await client.RealTimeEvents.PushEvents(new PushEventsOperationRequest
     {
-        SoapAction = SoapAction1AdobeCampaignClassicRealTimeEventsApi.NmsBatchEventPushEvents,
+        SoapAction = SoapActionPushEvents.NmsBatchEventPushEvents,
     });
 }
 catch (ApiException<PushEventsError> ex)
@@ -1741,7 +1743,7 @@ try
 {
     await client.SessionManagement.SessionLogout(new SessionLogoutRequest
     {
-        SoapAction = SoapAction1AdobeCampaignClassicSessionManagementApi.XtkSessionLogout,
+        SoapAction = SoapActionSessionLogout.XtkSessionLogout,
     });
 }
 catch (ApiException<SessionLogoutError> ex)
@@ -1881,7 +1883,7 @@ try
 {
     await client.Subscription.Unsubscribe(new UnsubscribeRequest
     {
-        SoapAction = SoapAction1AdobeCampaignClassicSubscriptionApi.NmsSubscriptionUnsubscribe,
+        SoapAction = SoapActionUnsubscribe.NmsSubscriptionUnsubscribe,
     });
 }
 catch (ApiException<UnsubscribeError> ex)
@@ -2247,7 +2249,7 @@ try
 {
     await client.Workflow.WorkflowPostEvent(new WorkflowPostEventOperationRequest
     {
-        SoapAction = SoapAction2.XtkWorkflowPostEvent,
+        SoapAction = SoapActionWorkflowPostEvent.XtkWorkflowPostEvent,
     });
 }
 catch (ApiException<WorkflowPostEventError> ex)
@@ -2381,10 +2383,7 @@ Stops a running workflow by its internal ID. SOAP Action: xtk:workflow#Stop
 ```csharp
 try
 {
-    await client.Workflow.WorkflowStop(new WorkflowStopRequest
-    {
-        SoapAction = SoapAction1AdobeCampaignClassicWorkflowApi.XtkWorkflowStop,
-    });
+    await client.Workflow.WorkflowStop(new WorkflowStopRequest { SoapAction = SoapActionWorkflowStop.XtkWorkflowStop });
 }
 catch (ApiException<WorkflowStopError> ex)
 {

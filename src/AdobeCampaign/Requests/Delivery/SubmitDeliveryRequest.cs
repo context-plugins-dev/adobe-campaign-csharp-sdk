@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.Delivery;
 /// </summary>
 public sealed record SubmitDeliveryRequest
 {
-    public required SoapAction1AdobeCampaignClassicDeliveryApi SoapAction { get; init; }
+    public required SoapActionSubmitDelivery SoapAction { get; init; }
 }

@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.Workflow;
 /// </summary>
 public sealed record WorkflowStopRequest
 {
-    public required SoapAction1AdobeCampaignClassicWorkflowApi SoapAction { get; init; }
+    public required SoapActionWorkflowStop SoapAction { get; init; }
 }

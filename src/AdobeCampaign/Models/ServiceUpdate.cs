@@ -13,7 +13,7 @@ public record ServiceUpdate
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("messageType")]
-    public MessageType1? MessageType { get; init; }
+    public MessageTypeVariantIaecgi? MessageType { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("start")]

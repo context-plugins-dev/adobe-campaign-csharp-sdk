@@ -4,14 +4,14 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<SoapAction2>))]
-public sealed record SoapAction2 : OpenStringEnum<SoapAction2>
+[JsonConverter(typeof(StringEnumConverter<SoapActionWorkflowPostEvent>))]
+public sealed class SoapActionWorkflowPostEvent : OpenStringEnum<SoapActionWorkflowPostEvent>
 {
-    private SoapAction2(string value) : base(value)
+    private SoapActionWorkflowPostEvent(string value) : base(value)
     {
     }
 
-    public static readonly SoapAction2 XtkWorkflowPostEvent = new("xtk:workflow#PostEvent");
+    public static readonly SoapActionWorkflowPostEvent XtkWorkflowPostEvent = new("xtk:workflow#PostEvent");
 
     public TResult Match<TResult>(Func<TResult> onXtkWorkflowPostEvent, Func<string, TResult> otherwise) =>
         this switch

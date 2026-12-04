@@ -5,7 +5,7 @@ using AdobeCampaign.Core.Enum;
 namespace AdobeCampaign.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SoapActionAdobeCampaignClassicDeliveryApi>))]
-public sealed record SoapActionAdobeCampaignClassicDeliveryApi : OpenStringEnum<SoapActionAdobeCampaignClassicDeliveryApi>
+public sealed class SoapActionAdobeCampaignClassicDeliveryApi : OpenStringEnum<SoapActionAdobeCampaignClassicDeliveryApi>
 {
     private SoapActionAdobeCampaignClassicDeliveryApi(string value) : base(value)
     {

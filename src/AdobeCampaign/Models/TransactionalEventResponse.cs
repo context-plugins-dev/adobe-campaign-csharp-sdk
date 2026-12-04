@@ -25,7 +25,7 @@ public record TransactionalEventResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusTransactionalEventResponse? Status { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

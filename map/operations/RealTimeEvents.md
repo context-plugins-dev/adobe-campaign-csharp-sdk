@@ -35,6 +35,6 @@ Accessor: `client.RealTimeEvents` · Source: `src/AdobeCampaign/Api/RealTimeEven
 | Type | Source |
 | --- | --- |
 | `PushEventsOperationRequest` | `src/AdobeCampaign/Requests/RealTimeEvents/PushEventsOperationRequest.cs` |
-| `SoapAction1AdobeCampaignClassicRealTimeEventsApi` | `src/AdobeCampaign/Models/Enums/SoapAction1AdobeCampaignClassicRealTimeEventsApi.cs` |
+| `SoapActionPushEvents` | `src/AdobeCampaign/Models/Enums/SoapActionPushEvents.cs` |
 | `PushEventsError` | `src/AdobeCampaign/Errors/PushEventsError.cs` |
 

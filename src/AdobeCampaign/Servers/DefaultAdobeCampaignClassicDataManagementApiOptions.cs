@@ -10,7 +10,7 @@ public class DefaultAdobeCampaignClassicDataManagementApiOptions
         environment.Match(() => new UrlTemplate(
             Production.BaseUrl,
             path,
-            [TemplateParam.ForServer("instance", Production.Instance)]));
+            [new ServerVariable("instance", Production.Instance)]));
 
     public class ProductionOptions
     {

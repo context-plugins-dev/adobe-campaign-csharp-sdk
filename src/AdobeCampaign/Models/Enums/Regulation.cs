@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// The privacy regulation for the request.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Regulation>))]
-public sealed record Regulation : OpenStringEnum<Regulation>
+public sealed class Regulation : OpenStringEnum<Regulation>
 {
     private Regulation(string value) : base(value)
     {

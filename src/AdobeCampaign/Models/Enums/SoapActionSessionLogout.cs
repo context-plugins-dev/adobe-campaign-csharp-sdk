@@ -4,15 +4,14 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<SoapAction1AdobeCampaignClassicSessionManagementApi>))]
-public sealed record SoapAction1AdobeCampaignClassicSessionManagementApi : OpenStringEnum<SoapAction1AdobeCampaignClassicSessionManagementApi>
+[JsonConverter(typeof(StringEnumConverter<SoapActionSessionLogout>))]
+public sealed class SoapActionSessionLogout : OpenStringEnum<SoapActionSessionLogout>
 {
-    private SoapAction1AdobeCampaignClassicSessionManagementApi(string value) : base(value)
+    private SoapActionSessionLogout(string value) : base(value)
     {
     }
 
-    public static readonly SoapAction1AdobeCampaignClassicSessionManagementApi XtkSessionLogout = new(
-        "xtk:session#Logout");
+    public static readonly SoapActionSessionLogout XtkSessionLogout = new("xtk:session#Logout");
 
     public TResult Match<TResult>(Func<TResult> onXtkSessionLogout, Func<string, TResult> otherwise) =>
         this switch

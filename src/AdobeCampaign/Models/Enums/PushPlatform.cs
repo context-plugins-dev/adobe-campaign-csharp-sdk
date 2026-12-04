@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Push platform (Apple or Google).
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PushPlatform>))]
-public sealed record PushPlatform : OpenStringEnum<PushPlatform>
+public sealed class PushPlatform : OpenStringEnum<PushPlatform>
 {
     private PushPlatform(string value) : base(value)
     {

@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.Workflow;
 /// </summary>
 public sealed record WorkflowPostEventOperationRequest
 {
-    public required SoapAction2 SoapAction { get; init; }
+    public required SoapActionWorkflowPostEvent SoapAction { get; init; }
 }

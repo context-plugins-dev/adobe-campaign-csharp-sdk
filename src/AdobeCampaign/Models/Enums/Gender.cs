@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Gender of the profile.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Gender>))]
-public sealed record Gender : OpenStringEnum<Gender>
+public sealed class Gender : OpenStringEnum<Gender>
 {
     private Gender(string value) : base(value)
     {

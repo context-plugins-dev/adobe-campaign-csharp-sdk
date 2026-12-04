@@ -4,15 +4,14 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<SoapAction1AdobeCampaignClassicRealTimeEventsApi>))]
-public sealed record SoapAction1AdobeCampaignClassicRealTimeEventsApi : OpenStringEnum<SoapAction1AdobeCampaignClassicRealTimeEventsApi>
+[JsonConverter(typeof(StringEnumConverter<SoapActionPushEvents>))]
+public sealed class SoapActionPushEvents : OpenStringEnum<SoapActionPushEvents>
 {
-    private SoapAction1AdobeCampaignClassicRealTimeEventsApi(string value) : base(value)
+    private SoapActionPushEvents(string value) : base(value)
     {
     }
 
-    public static readonly SoapAction1AdobeCampaignClassicRealTimeEventsApi NmsBatchEventPushEvents = new(
-        "nms:batchEvent#PushEvents");
+    public static readonly SoapActionPushEvents NmsBatchEventPushEvents = new("nms:batchEvent#PushEvents");
 
     public TResult Match<TResult>(Func<TResult> onNmsBatchEventPushEvents, Func<string, TResult> otherwise) =>
         this switch

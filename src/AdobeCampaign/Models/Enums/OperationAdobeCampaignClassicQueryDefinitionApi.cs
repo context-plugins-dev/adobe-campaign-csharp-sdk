@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// Query operation type. get returns single record (error if missing), getIfExists returns single or null, select returns multiple records, count returns record count.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<OperationAdobeCampaignClassicQueryDefinitionApi>))]
-public sealed record OperationAdobeCampaignClassicQueryDefinitionApi : OpenStringEnum<OperationAdobeCampaignClassicQueryDefinitionApi>
+public sealed class OperationAdobeCampaignClassicQueryDefinitionApi : OpenStringEnum<OperationAdobeCampaignClassicQueryDefinitionApi>
 {
     private OperationAdobeCampaignClassicQueryDefinitionApi(string value) : base(value)
     {

@@ -7,14 +7,14 @@ namespace AdobeCampaign.Models.Enums;
 /// <summary>
 /// Initial status of the event.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Status1>))]
-public sealed record Status1 : OpenStringEnum<Status1>
+[JsonConverter(typeof(StringEnumConverter<StatusTransactionalEventResponse>))]
+public sealed class StatusTransactionalEventResponse : OpenStringEnum<StatusTransactionalEventResponse>
 {
-    private Status1(string value) : base(value)
+    private StatusTransactionalEventResponse(string value) : base(value)
     {
     }
 
-    public static readonly Status1 Pending = new("pending");
+    public static readonly StatusTransactionalEventResponse Pending = new("pending");
 
     public TResult Match<TResult>(Func<TResult> onPending, Func<string, TResult> otherwise) =>
         this switch

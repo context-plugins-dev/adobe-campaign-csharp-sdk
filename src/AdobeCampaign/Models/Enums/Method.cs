@@ -8,7 +8,7 @@ namespace AdobeCampaign.Models.Enums;
 /// The workflow control command to execute.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Method>))]
-public sealed record Method : OpenStringEnum<Method>
+public sealed class Method : OpenStringEnum<Method>
 {
     private Method(string value) : base(value)
     {

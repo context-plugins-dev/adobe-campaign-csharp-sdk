@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.DataManagement;
 /// </summary>
 public sealed record SessionWriteCollectionRequest
 {
-    public required SoapAction1 SoapAction { get; init; }
+    public required SoapActionSessionWriteCollection SoapAction { get; init; }
 }

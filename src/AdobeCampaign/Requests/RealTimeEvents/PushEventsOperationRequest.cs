@@ -7,5 +7,5 @@ namespace AdobeCampaign.Requests.RealTimeEvents;
 /// </summary>
 public sealed record PushEventsOperationRequest
 {
-    public required SoapAction1AdobeCampaignClassicRealTimeEventsApi SoapAction { get; init; }
+    public required SoapActionPushEvents SoapAction { get; init; }
 }

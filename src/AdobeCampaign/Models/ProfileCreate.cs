@@ -14,7 +14,11 @@ public record ProfileCreate
     /// </summary>
     [JsonPropertyName("email")]
     [Format(FormatKind.Email)]
-    public required string Email { get; init; }
+    public required string Email
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("firstName")]
@@ -38,7 +42,7 @@ public record ProfileCreate
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("gender")]
-    public Gender1? Gender { get; init; }
+    public GenderVariantEawgeq? Gender { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("preferredLanguage")]

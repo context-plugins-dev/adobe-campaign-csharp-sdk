@@ -31,7 +31,7 @@ public sealed class ProfileAndServices
     /// Adobe Campaign Create a Service
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Service"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateServiceError"/> when the server returns an error response.</exception>
@@ -58,7 +58,7 @@ public sealed class ProfileAndServices
     /// Adobe Campaign Delete a Service
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteServiceError"/> when the server returns an error response.</exception>
@@ -85,7 +85,7 @@ public sealed class ProfileAndServices
     /// Adobe Campaign Get a Service
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Service"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetServiceError"/> when the server returns an error response.</exception>
@@ -112,7 +112,7 @@ public sealed class ProfileAndServices
     /// Adobe Campaign List Services
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PaginatedServiceResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListServicesError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class ProfileAndServices
     /// Adobe Campaign Update a Service
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Service"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateServiceError"/> when the server returns an error response.</exception>

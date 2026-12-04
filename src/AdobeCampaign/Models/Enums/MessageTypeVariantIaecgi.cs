@@ -4,18 +4,18 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<MessageType1>))]
-public sealed record MessageType1 : OpenStringEnum<MessageType1>
+[JsonConverter(typeof(StringEnumConverter<MessageTypeVariantIaecgi>))]
+public sealed class MessageTypeVariantIaecgi : OpenStringEnum<MessageTypeVariantIaecgi>
 {
-    private MessageType1(string value) : base(value)
+    private MessageTypeVariantIaecgi(string value) : base(value)
     {
     }
 
-    public static readonly MessageType1 Email = new("email");
+    public static readonly MessageTypeVariantIaecgi Email = new("email");
 
-    public static readonly MessageType1 Sms = new("sms");
+    public static readonly MessageTypeVariantIaecgi Sms = new("sms");
 
-    public static readonly MessageType1 Push = new("push");
+    public static readonly MessageTypeVariantIaecgi Push = new("push");
 
     public TResult Match<TResult>(Func<TResult> onEmail,
         Func<TResult> onSms,

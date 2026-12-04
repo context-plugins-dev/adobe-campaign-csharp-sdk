@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AdobeCampaign.Core.Extensions;
 using AdobeCampaign.Core.Models;
 using AdobeCampaign.Core.Validation;
 using AdobeCampaign.Core.Validation.Attributes;
@@ -63,8 +66,48 @@ public record RtEvent
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("ctx")]
-    public object? Ctx { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Ctx
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RtEvent? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && Email.ValueEquals(other.Email)
+            && Origin.ValueEquals(other.Origin)
+            && WishedChannel.ValueEquals(other.WishedChannel)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && MobilePhone.ValueEquals(other.MobilePhone)
+            && Scheduled.ValueEquals(other.Scheduled)
+            && Ctx.ValueEquals(other.Ctx)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(Email);
+        hash.AddValue(Origin);
+        hash.AddValue(WishedChannel);
+        hash.AddValue(ExternalId);
+        hash.AddValue(MobilePhone);
+        hash.AddValue(Scheduled);
+        hash.AddValue(Ctx);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

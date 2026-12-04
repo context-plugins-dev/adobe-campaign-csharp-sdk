@@ -4,15 +4,14 @@ using AdobeCampaign.Core.Enum;
 
 namespace AdobeCampaign.Models.Enums;
 
-[JsonConverter(typeof(StringEnumConverter<SoapAction1AdobeCampaignClassicSubscriptionApi>))]
-public sealed record SoapAction1AdobeCampaignClassicSubscriptionApi : OpenStringEnum<SoapAction1AdobeCampaignClassicSubscriptionApi>
+[JsonConverter(typeof(StringEnumConverter<SoapActionUnsubscribe>))]
+public sealed class SoapActionUnsubscribe : OpenStringEnum<SoapActionUnsubscribe>
 {
-    private SoapAction1AdobeCampaignClassicSubscriptionApi(string value) : base(value)
+    private SoapActionUnsubscribe(string value) : base(value)
     {
     }
 
-    public static readonly SoapAction1AdobeCampaignClassicSubscriptionApi NmsSubscriptionUnsubscribe = new(
-        "nms:subscription#Unsubscribe");
+    public static readonly SoapActionUnsubscribe NmsSubscriptionUnsubscribe = new("nms:subscription#Unsubscribe");
 
     public TResult Match<TResult>(Func<TResult> onNmsSubscriptionUnsubscribe, Func<string, TResult> otherwise) =>
         this switch

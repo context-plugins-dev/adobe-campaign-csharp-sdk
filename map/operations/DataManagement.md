@@ -35,6 +35,6 @@ Accessor: `client.DataManagement` · Source: `src/AdobeCampaign/Api/DataManageme
 | Type | Source |
 | --- | --- |
 | `SessionWriteCollectionRequest` | `src/AdobeCampaign/Requests/DataManagement/SessionWriteCollectionRequest.cs` |
-| `SoapAction1` | `src/AdobeCampaign/Models/Enums/SoapAction1.cs` |
+| `SoapActionSessionWriteCollection` | `src/AdobeCampaign/Models/Enums/SoapActionSessionWriteCollection.cs` |
 | `SessionWriteCollectionError` | `src/AdobeCampaign/Errors/SessionWriteCollectionError.cs` |
 

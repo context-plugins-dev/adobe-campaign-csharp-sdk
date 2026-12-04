@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AdobeCampaign.Core.Extensions;
 using AdobeCampaign.Core.Models;
 
 namespace AdobeCampaign.Models;
@@ -27,8 +31,38 @@ public record WorkflowPostEventRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("variables")]
-    public object? Variables { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Variables
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WorkflowPostEventRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return WorkflowId.ValueEquals(other.WorkflowId)
+            && Activity.ValueEquals(other.Activity)
+            && Variables.ValueEquals(other.Variables)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(WorkflowId);
+        hash.AddValue(Activity);
+        hash.AddValue(Variables);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

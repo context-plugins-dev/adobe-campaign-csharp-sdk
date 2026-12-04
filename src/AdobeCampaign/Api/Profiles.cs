@@ -34,7 +34,7 @@ public sealed class Profiles
     /// Adobe Campaign Create a Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Profile"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateProfileError"/> when the server returns an error response.</exception>
@@ -61,7 +61,7 @@ public sealed class Profiles
     /// Adobe Campaign Delete a Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteProfileError"/> when the server returns an error response.</exception>
@@ -88,7 +88,7 @@ public sealed class Profiles
     /// Adobe Campaign Get a Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Profile"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetProfileError"/> when the server returns an error response.</exception>
@@ -115,7 +115,7 @@ public sealed class Profiles
     /// Adobe Campaign List Profiles
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PaginatedProfileResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListProfilesError"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class Profiles
     /// Adobe Campaign Update a Profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Profile"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateProfileError"/> when the server returns an error response.</exception>
