@@ -221,9 +221,9 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 **Environments.** `options.Environment` selects the target environment (`src/AdobeCampaign/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | Adobe Campaign Standard Production |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | Adobe Campaign Standard Production |
 
 **2 server groups.** Base-URL templates and override points (`options.Server.…`):
 

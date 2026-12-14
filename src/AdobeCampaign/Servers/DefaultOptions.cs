@@ -1,3 +1,4 @@
+using System;
 using AdobeCampaign.Core.Models;
 
 namespace AdobeCampaign.Servers;
@@ -7,10 +8,17 @@ public class DefaultOptions
     public ProductionOptions Production { get; set; } = new();
 
     internal UrlTemplate Resolve(ServerEnvironment environment, string path) =>
-        environment.Match(() => new UrlTemplate(
-            Production.BaseUrl,
-            path,
-            [new ServerVariable("ORGANIZATION", Production.Organization)]));
+        environment switch
+        {
+            ServerEnvironment.Production => new UrlTemplate(
+                Production.BaseUrl,
+                path,
+                [new ServerVariable("ORGANIZATION", Production.Organization)]),
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(environment),
+                environment,
+                $"{nameof(ServerEnvironment)} holds no known value.")
+        };
 
     public class ProductionOptions
     {
